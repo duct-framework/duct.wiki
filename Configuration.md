@@ -2,9 +2,7 @@ Duct projects derive their configuration from the environment, as recommended by
 
 It's important to note that while the configuration is generally derived from the environment, it isn't *equivalent* to the environment. The environment is always fixed for a running process, but the configuration, particularly during development, may change.
 
-The configuration is represented as a Clojure map, and is used to create a [system](https://github.com/stuartsierra/component#systems) instance.
-
-For example:
+The configuration is represented as a Clojure map, and is used to create a [system](https://github.com/stuartsierra/component#systems) instance. For example:
 
 ```clojure
 (new-system {:http {:port 4000}})
