@@ -2,7 +2,7 @@ Duct comes with *endpoint* and *handler* components included. These components a
 
 A Duct project may have many endpoints, but typically only one handler component.
 
-## Endpoints
+### Endpoints
 
 An endpoint component turns an endpoint function into a component.
 For example:
@@ -18,7 +18,7 @@ When the component is started, the component is passed to the endpoint
 function, which returns a [Ring][] handler. This handler is then
 stored in the `:routes` key.
 
-## Handlers
+### Handlers
 
 A handler component combines all of its dependent endpoints into a
 composite handler.
