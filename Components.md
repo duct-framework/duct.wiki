@@ -1,4 +1,4 @@
-Duct comes with **endpoint** and **handler** components included. These components are used to build the [Ring](https://github.com/ring-clojure/ring) handler that powers the web application.
+Duct comes with *endpoint* and *handler* components included. These components are used to build the [Ring](https://github.com/ring-clojure/ring) handler that powers the web application.
 
 A Duct project may have many endpoints, but typically only one handler component.
 
