@@ -13,9 +13,7 @@ In the code above, the port number is derived from the `PORT` environment variab
 
 It's important to note that while the configuration is generally derived from the environment, it isn't *equivalent* to the environment. The environment is always fixed for a running process, but the configuration, particularly during development, may change.
 
-Duct facilitates this flexibility by using the [Meta-Merge](https://github.com/weavejester/meta-merge) library to merge configurations together.
-
-For example:
+Duct facilitates this flexibility by using the [Meta-Merge](https://github.com/weavejester/meta-merge) library to merge configurations together. For example:
 
 ```clojure
 (require '[meta-merge.core :refer [meta-merge]])
@@ -28,3 +26,10 @@ For example:
 ```
 
 This configuration merges `default-config` and `env-config` together. The `^:displace` metadata ensures that the defaults are overridden by the configuration from the environment.
+
+Once a configuration has been created, it can be used to create a system:
+
+```clojure
+(new-system config)
+=> #<SystemMap>
+```
