@@ -38,6 +38,8 @@ Once the REPL has loaded up, you can start the web server with:
 user=> (go)
 ```
 
+By default, the server will run on <http://localhost:3000>.
+
 Every time you make changes to your source code, you can refresh your app with:
 
 ```clojure
