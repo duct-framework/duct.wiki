@@ -6,7 +6,7 @@ lein new duct hello +site +example
 
 This will create a directory called `hello` containing the new project.
 
-The `+site` and `+example` arguments are **profile hints**. These add extra functionality to the base Duct template. In this case, we're adding functionality to build a website (`+site`), and adding an example endpoint (`+example`).
+The `+site` and `+example` arguments are **profile hints**. These add extra functionality to the base Duct template. In this case, we're adding website middleware and an example endpoint.
 
 Next, change directory into the new project:
 
