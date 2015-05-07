@@ -1,3 +1,5 @@
+### Setting up
+
 Thanks to the magic of Leiningen templates, generating a new Duct project is as easy as typing:
 
 ```
@@ -21,6 +23,8 @@ lein setup
 ```
 
 This will generate files for local configuration. These files allow you to customize your development environment without using files in version control.
+
+### Starting the server
 
 You can now run your project. Duct uses REPL-based development, so you'll need to start a REPL:
 
