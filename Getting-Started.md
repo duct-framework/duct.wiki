@@ -21,3 +21,35 @@ lein setup
 ```
 
 This will generate files for local configuration. These files allow you to customize your development environment without using files in version control.
+
+You can now run your project. Duct uses REPL-based development, so you'll need to start a REPL:
+
+```bash
+lein repl
+```
+
+Once the REPL has loaded up, you can start the web server with:
+
+```clojure
+user=> (go)
+```
+
+Every time you make changes to your source code, you can refresh your app with:
+
+```clojure
+user=> (reset)
+```
+
+This will restart all the services associated with your application, and reload all changed source files.
+
+Once you've finished development, you can stop the server:
+
+```clojure
+user=> (stop)
+```
+
+Or just exit the REPL directly:
+
+```clojure
+user=> (exit)
+```
