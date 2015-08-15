@@ -15,7 +15,7 @@ For example:
 ```
 
 When the component is started, the component is passed to the endpoint
-function, which returns a [Ring][] handler. This handler is then
+function, which returns a Ring handler. This handler is then
 stored in the `:routes` key.
 
 ### Handlers
