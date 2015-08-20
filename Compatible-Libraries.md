@@ -1,2 +1,2 @@
-* [Duct-HikariCP-Component](https://github.com/weavejester/duct-hikaricp-component)
-* [Duct-Ragtime-Component](https://github.com/weavejester/duct-ragtime-component)
+* [Duct-HikariCP-Component](https://github.com/weavejester/duct-hikaricp-component) - A JDBC connection pool
+* [Duct-Ragtime-Component](https://github.com/weavejester/duct-ragtime-component) - Database migrations
