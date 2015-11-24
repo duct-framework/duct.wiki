@@ -35,9 +35,16 @@ composite handler.
      {:app [:example]}))
 ```
 
-The handler component collects up the contents of the `:routes` keys,
-then tries each route function in turn until one returns a non-nil
-value.
+By default, the handler component looks for dependent endpoints (components that have a `:routes` key), and then combines them in order of their keys. If you want control over the ordering, you can give the handler component an `:endpoints` option to specify the endpoint keys manually:
+
+```clojure
+(-> (component/system-map
+     :foo (e/endpoint-component foo-endpoint)
+     :bar (e/endpoint-component bar-endpoint)
+     :app (h/handler-component {:endpoints [:foo :bar]}))
+    (component/system-using
+     {:app [:foo :bar]}))
+```
 
 You can also specify what middleware to apply to the handler, via the
 `:middleware` key. This should contain an ordered collection of
