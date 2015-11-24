@@ -35,7 +35,7 @@ composite handler.
      {:app [:example]}))
 ```
 
-By default, the handler component looks for dependent endpoints (components that have a `:routes` key), and then combines them in order of their keys. If you want control over the ordering, you can give the handler component an `:endpoints` option to specify the endpoint keys manually:
+By default, the handler component looks for dependent endpoints (components that have a `:routes` key), and then combines them in order of their keys. If you want control over the ordering, you can give the handler component an ordered `:endpoints` vector in addition to the dependencies (which are unordered).
 
 ```clojure
 (-> (component/system-map
