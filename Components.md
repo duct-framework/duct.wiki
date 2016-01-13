@@ -77,3 +77,21 @@ Is equivalent to:
 ```clojure
 {:middleware [#(wrap-not-found % "Page not found")]}
 ```
+
+If you were applying this middleware to a handler directly, it would look like:
+
+```clojure
+(wrap-not-found handler "Page not found")
+```
+
+Middleware is applied in order, from first to last. This means that a configuration like:
+
+```clojure
+{:middleware [wrap-foo wrap-bar wrap-baz]}
+```
+
+Is logically equivalent to:
+
+```clojure
+(-> handler wrap-foo wrap-bar wrap-baz)
+```
