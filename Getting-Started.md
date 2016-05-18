@@ -32,10 +32,18 @@ You can now run your project. Duct uses REPL-based development, so you'll need t
 lein repl
 ```
 
-Once the REPL has loaded up, you can start the web server with:
+Once the REPL has loaded up, load up the development environment:
 
 ```clojure
-user=> (go)
+user=> (dev)
+:loaded
+```
+
+Then you can start the web server with:
+
+```clojure
+dev=> (go)
+:started
 ```
 
 By default, the server will run on <http://localhost:3000>.
@@ -44,6 +52,8 @@ Every time you make changes to your source code, you can refresh your app with:
 
 ```clojure
 user=> (reset)
+:reloading (...)
+:resumed
 ```
 
 This will restart all the services associated with your application, and reload all changed source files.
@@ -52,6 +62,7 @@ Once you've finished development, you can stop the server:
 
 ```clojure
 user=> (stop)
+:stopped
 ```
 
 Or just exit the REPL directly:
