@@ -37,6 +37,7 @@ Once the REPL has loaded up, load up the development environment:
 ```clojure
 user=> (dev)
 :loaded
+dev=>
 ```
 
 Then you can start the web server with:
