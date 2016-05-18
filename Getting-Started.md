@@ -51,7 +51,7 @@ By default, the server will run on <http://localhost:3000>.
 Every time you make changes to your source code, you can refresh your app with:
 
 ```clojure
-user=> (reset)
+dev=> (reset)
 :reloading (...)
 :resumed
 ```
@@ -61,12 +61,12 @@ This will restart all the services associated with your application, and reload 
 Once you've finished development, you can stop the server:
 
 ```clojure
-user=> (stop)
+dev=> (stop)
 :stopped
 ```
 
 Or just exit the REPL directly:
 
 ```clojure
-user=> (exit)
+dev=> (exit)
 ```
