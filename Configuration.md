@@ -153,3 +153,21 @@ And our `dev.edn` file would look like:
 {:config {:http {:port 3000}
           :app  {:applied ^:replace [:not-found]}}}
 ```
+
+## Data Readers
+
+Duct has one more trick up its sleeve. You can define custom data readers by extending the `duct.util.system/reader` multimethod. By default, Duct has one additional data reader:
+
+```clojure
+(defmethod reader 'resource [_ value]
+  (io/resource value))
+```
+
+This allows resources on the classpath to be specified as part of the configuration. For example:
+
+```edn
+{:middleware
+ {:functions {:not-found duct.middleware.not-found/wrap-not-found}
+  :arguments {:not-found #resource "foo/errors/404.html"}
+  :applied   [:not-found]}}
+```
