@@ -154,7 +154,7 @@ And our `dev.edn` file would look like:
           :app  {:applied ^:replace [:not-found]}}}
 ```
 
-## Data Readers
+## Readers
 
 Duct has one more trick up its sleeve. You can define custom data readers by extending the `duct.util.system/reader` multimethod. By default, Duct has one additional data reader:
 
