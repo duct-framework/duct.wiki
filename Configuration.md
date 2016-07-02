@@ -78,3 +78,21 @@ This configuration will be merged with the previous, overwriting the `http-port`
 ## Handler
 
 The handler component is included in all systems, and combines the endpoints into a Ring handler that can then be passed to the adapter. The handler component also manages Ring middleware shared between all endpoints.
+
+The handler component has two configuration keys:
+
+```edn
+{:endpoints  []  ; override the order endpoints are tried
+ :middleware {}  ; what middleware to apply to the handler
+```
+
+By default, endpoints are added in order of their key, so an endpoint labeled `:aaa` would be attempted before `:zzz`. You can override this order with the `:endpoints` option.
+
+The `:middleware` option is more commonly used. It's divided into three keys:
+
+```edn
+{:middleware
+ {:functions {}   ; a map of keys to functions
+  :arguments {}   ; a map of keys to function arguments
+  :applied   []}} ; a vector of keys to determine what middleware is applied and in what order
+```
