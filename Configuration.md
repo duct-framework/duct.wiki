@@ -18,7 +18,7 @@ The system files should contain maps with four keys:
  :config       {} ; a map of component/endpoint keys to their configuration
 ```
 
-At minimum you'll need at least one endpoint, a HTTP adapter, and a Duct handler component generate a handler from a set of dependent endpoints. A minimal configuration might look like:
+At minimum you'll need at least one endpoint, a HTTP adapter, and the Duct `handler-component` to generate a handler from a set of dependent endpoints. A minimal configuration might therefore look like:
 
 ```edn
 {:components
@@ -31,5 +31,6 @@ At minimum you'll need at least one endpoint, a HTTP adapter, and a Duct handler
   :app  [:example]}
  :config
  {:app  {:middleware {}}
-  :http {:port http-port}}}
+  :http {:port 3000}}}
 ```
+
