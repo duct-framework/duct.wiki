@@ -34,3 +34,33 @@ At minimum you'll need at least one endpoint, a HTTP adapter, and the Duct `hand
 ```
 
 Notice how our HTTP adapter is labeled `:http`, and it depends on the handler, labeled `:app`. The handler in turn depends on the endpoint labeled `:example`.
+
+A system is loaded via `duct.util.system/load-system`:
+
+```clojure
+(load-system [(io/resource "foo/system.edn")])
+```
+
+As a system can be constructed from multiple configurations, the configuration sources are specified as an ordered collection.
+
+Often it's necessary to draw configuration from the environment. For instance, a common pattern is to place the port of the HTTP server in the `PORT` environment variable. To facilitate this, Duct allows configurations to contain placeholder symbols in lieu of values. For example, we might have a configuration:
+
+```edn
+{:components
+ {:app  duct.component.handler/handler-component
+  :http ring.component.jetty/jetty-server}
+ :endpoints
+ {:example foo.endpoint.example/example-endpoint}
+ :dependencies
+ {:http [:app]
+  :app  [:example]}
+ :config
+ {:http {:port http-port}}}
+```
+
+In this case, the symbol `http-port` is our placeholder. If we want to replace that with a value, we can write:
+
+```clojure
+(load-system [(io/resource "foo/system.edn")]
+             {'http-port (Integer/parseInt (System/getenv "PORT"))})
+```
