@@ -30,7 +30,7 @@ At minimum you'll need at least one endpoint, a HTTP adapter, and the Duct `hand
  {:http [:app]
   :app  [:example]}
  :config
- {:app  {:middleware {}}
-  :http {:port 3000}}}
+ {:http {:port 3000}}}
 ```
 
+Notice how our HTTP adapter is labeled `:http`, and it depends on the handler, labeled `:app`. The handler in turn depends on the endpoint labeled `:example`.
