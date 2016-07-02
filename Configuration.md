@@ -1,3 +1,5 @@
+## System
+
 Duct defines its system and configuration using [edn](https://github.com/edn-format/edn) files that are [meta-merged](https://github.com/weavejester/meta-merge) together. By default Duct uses one during production:
 
 * `resources/{project}/system.edn`
@@ -72,3 +74,7 @@ This mechanism is used in `src/{project}/main.clj` to get configuration from the
 ```
 
 This configuration will be merged with the previous, overwriting the `http-port` placeholder with a value for the port.
+
+## Handler
+
+The handler component is included in all systems, and combines the endpoints into a Ring handler that can then be passed to the adapter. The handler component also manages Ring middleware shared between all endpoints.
