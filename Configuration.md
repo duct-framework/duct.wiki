@@ -97,3 +97,12 @@ The `:middleware` option is more commonly used. It's divided into three keys:
   :applied   []}} ; a vector of keys to specify what functions are applied,
                   ; and in what order
 ```
+
+For example, let's say we want to add the `duct.middleware.not-found/wrap-not-found` middleware function. This function returns a 404 "Not Found" page if no endpoint matches.
+
+```edn
+{:middleware
+ {:functions {:not-found duct.middleware.not-found/wrap-not-found}
+  :arguments {:not-found "Resource Not Found"}
+  :applied   [:not-found]}}
+```
