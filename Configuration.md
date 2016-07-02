@@ -30,11 +30,6 @@ At minimum you'll need at least one endpoint, a HTTP adapter, and a Duct handler
  {:http [:app]
   :app  [:example]}
  :config
- {:app
-  {:middleware
-   {:functions {:not-found duct.middleware.not-found/wrap-not-found}
-    :applied   [:not-found]
-    :arguments {:not-found "Resource Not Found"}}
-  :http
-  {:port http-port}}}
+ {:app  {:middleware {}}
+  :http {:port http-port}}}
 ```
