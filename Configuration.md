@@ -94,5 +94,6 @@ The `:middleware` option is more commonly used. It's divided into three keys:
 {:middleware
  {:functions {}   ; a map of keys to functions
   :arguments {}   ; a map of keys to function arguments
-  :applied   []}} ; a vector of keys to determine what middleware is applied and in what order
+  :applied   []}} ; a vector of keys to specify what functions are applied,
+                  ; and in what order
 ```
