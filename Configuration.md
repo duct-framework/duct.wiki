@@ -106,3 +106,50 @@ For example, let's say we want to add the `duct.middleware.not-found/wrap-not-fo
   :arguments {:not-found "Resource Not Found"}
   :applied   [:not-found]}}
 ```
+
+Putting it in the context of the `system.edn` file, we get:
+
+```edn
+{:components
+ {:app  duct.component.handler/handler-component
+  :http ring.component.jetty/jetty-server}
+ :endpoints
+ {:example foo.endpoint.example/example-endpoint}
+ :dependencies
+ {:http [:app]
+  :app  [:example]}
+ :config
+ {:http {:port http-port}}
+  :app  {:middleware
+         {:functions {:not-found duct.middleware.not-found/wrap-not-found}
+          :arguments {:not-found "Resource Not Found"}
+          :applied   [:not-found]}}}
+```
+
+The design of the middleware options allows for middleware to be easily excluded or changed in development. For instance, we might want to use the `duct.middleware.errors/wrap-hide-errors` in production, but not in development. In such a case, our `system.edn` file would look like:
+
+```edn
+{:components
+ {:app  duct.component.handler/handler-component
+  :http ring.component.jetty/jetty-server}
+ :endpoints
+ {:example foo.endpoint.example/example-endpoint}
+ :dependencies
+ {:http [:app]
+  :app  [:example]}
+ :config
+ {:http {:port http-port}}
+  :app  {:middleware
+         {:functions {:not-found   duct.middleware.not-found/wrap-not-found
+                      :hide-errors duct.middleware.errors/wrap-hide-errors}
+          :arguments {:not-found   "Resource Not Found"
+                      :hide-errors "Internal Error"}
+          :applied   [:not-found :hide-errors]}}}
+```
+
+And our `dev.edn` file would look like:
+
+```edn
+{:config {:http {:port 3000}
+          :app  {:applied ^:replace [:not-found]}}}
+```
