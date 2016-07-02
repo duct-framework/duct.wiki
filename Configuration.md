@@ -1,35 +1,19 @@
-Duct projects derive their configuration from the environment, as recommended by the [12 Factor App](http://12factor.net/) methodology. A configuration is represented as a Clojure map.
+Duct defines its system and configuration using [edn](https://github.com/edn-format/edn) files that are [meta-merged](https://github.com/weavejester/meta-merge) together. By default Duct uses one during production:
 
-For example:
+* `resources/{project}/system.edn`
 
-```clojure
-(require '[environ.core :refer [env]])
+And an additional two during development:
 
-(def env-config
-  {:http {:port (some-> env :port Integer.)}})
-```
+* `dev/resources/dev.edn`
+* `dev/resources/local.edn`
 
-In the code above, the port number is derived from the `PORT` environment variable.
+The `dev.edn` file contains development configuration that is shared between all developers. The `local.edn` file contains configuration that is kept out of source control, and just for you.
 
-It's important to note that while the configuration is generally derived from the environment, it isn't *equivalent* to the environment. The environment is always fixed for a running process, but the configuration, particularly during development, may change.
-
-Duct facilitates this flexibility by using the [Meta-Merge](https://github.com/weavejester/meta-merge) library to merge configurations together. For example:
+The edn files should contain maps with four keys:
 
 ```clojure
-(require '[meta-merge.core :refer [meta-merge]])
-
-(def default-config
-  ^:displace {:http {:port 3000}})
-
-(def config
-  (meta-merge env-config default-config))
-```
-
-This configuration merges `default-config` and `env-config` together. The `^:displace` metadata ensures that the defaults are overridden by the configuration from the environment.
-
-Once a configuration has been created, it can be used to create a system:
-
-```clojure
-(new-system config)
-=> #<SystemMap>
+{:components   {} ; a map of keys to components
+ :endpoints    {} ; a map of keys to endpoints
+ :dependencies {} ; a map of component/endpoint keys to their dependencies
+ :config       {} ; a map of component/endpoint keys to their configuration
 ```
