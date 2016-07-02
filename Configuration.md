@@ -64,3 +64,11 @@ In this case, the symbol `http-port` is our placeholder. If we want to replace t
 (load-system [(io/resource "foo/system.edn")]
              {'http-port (Integer/parseInt (System/getenv "PORT"))})
 ```
+
+This mechanism is used in `src/{project}/main.clj` to get configuration from the environment in production. During development, such information is set via the `dev/src/dev.edn` file instead. For example, we might write:
+
+```edn
+{:config {:http {:port 3000}}}
+```
+
+This configuration will be merged with the previous, overwriting the `http-port` placeholder with a value for the port.
