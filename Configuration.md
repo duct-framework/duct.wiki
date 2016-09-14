@@ -154,6 +154,8 @@ And our `dev.edn` file would look like:
           :app  {:applied ^:replace [:not-found]}}}
 ```
 
+Note: Because `dev.edn` will `^:replace` the applied middleware, middleware that you would like in both production and development will need to be declared in both `dev.edn` and `system.edn`. For instance, say you want to use `ring.middleware.json/wrap-json-response` in your application handler for both production and development, you will need to declare the middleware in the `:functions` and `:applied` keys of `system.edn`, and you need to declare it in `:applied` of `dev.edn` as well.
+
 ## Readers
 
 Duct has one more trick up its sleeve. You can define custom data readers by extending the `duct.util.system/reader` multimethod. By default, Duct has one additional data reader:
