@@ -24,6 +24,24 @@ In contrast, here is an example of **good** boundaries:
 
 A component can have many protocols, so it's good practice to have small boundaries divided by purpose.
 
+Any functionality specific to the service should ideally be placed behind the boundary. For example, many databases support transactions, but it's bad practice to expose this through the boundary.
+
+So here is another example of a **bad** boundary:
+
+```clojure
+(defprotocol AccountsDatabase
+  (with-tx [db callback])
+  (credit [db to amount])
+  (debit [db from amount]))
+```
+
+A **good** boundary would hide this implementation detail:
+
+```clojure
+(defprotocol AccountsDatabase
+  (transfer [db from to amount]))
+```
+
 Boundaries not only allow you to control how data enters and exits your application; boundaries are also useful for testing. Tests that use a real external service, for example a database, are often slow and difficult to run concurrently. Slow tests that need to be run in serial mean you can test fewer scenarios in a test run. 
 
 Testing against real services is important to ensure your tests are accurate, but fast, concurrent tests are needed to maximise the number of test cases. Boundaries allow you to do both. You can test the implementation of a boundary against a real service, but the rest of your tests can use a mock instead. Duct includes [Shrubbery](https://github.com/bguthrie/shrubbery) as part of your dev dependencies for this purpose.
