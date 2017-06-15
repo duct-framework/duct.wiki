@@ -1,4 +1,4 @@
-### Setting up
+## Setting up
 
 Duct provides a Leiningen template that makes is easy to get going. To create a bare-bones project, run:
 
@@ -40,7 +40,7 @@ lein duct setup
 
 This will generate files for local configuration. These files allow you to customize your local development environment, without affecting the project in version control.
 
-### Starting the server
+## Starting the system
 
 You can now run your project. Duct uses REPL-based development, so you'll need to start a REPL:
 
@@ -56,7 +56,7 @@ user=> (dev)
 dev=>
 ```
 
-Then you can start the web server with:
+Then you can start the system with:
 
 ```clojure
 dev=> (go)
@@ -64,7 +64,7 @@ dev=> (go)
 :initiated
 ```
 
-By default, the server will run on <http://localhost:3000>, and the example handler will be at <http://localhost:3000/example>.
+By default, the web server will run on <http://localhost:3000>, and the example handler will be at <http://localhost:3000/example>.
 
 Every time you make changes to your source code, you can refresh your app with:
 
