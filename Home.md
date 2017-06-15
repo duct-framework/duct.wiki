@@ -1,4 +1,4 @@
-Duct is a template and small library for creating web applications in Clojure.
+Duct is a framework for creating server-side applications in Clojure.
 
 * [[Getting Started]]
 * [[Configuration]]
