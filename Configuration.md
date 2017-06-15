@@ -37,3 +37,7 @@ If you create a Duct project with no profile hints, `config.edn` will look like:
  :duct.router/cascading
  []}
 ```
+
+This configuration has a `:duct.core/project-ns` option that sets the top-level namespace of the project. This is useful for telling modules where to put resources by default.
+
+The `:duct.core/environment` key is set to `:production`, but in development this is overridden by the value in `dev.edn`.
