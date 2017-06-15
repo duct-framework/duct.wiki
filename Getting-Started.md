@@ -1,16 +1,32 @@
 ### Setting up
 
-Thanks to the magic of Leiningen templates, generating a new Duct project is as easy as typing:
+Duct provides a Leiningen template that makes is easy to get going. To create a bare-bones project, run:
 
-```
-lein new duct hello +site +example
+```shell
+lein new duct hello
 ```
 
 This will create a directory called `hello` containing the new project.
 
-The `+site` and `+example` arguments are **profile hints**. These add extra functionality to the base Duct template. In this case, we're adding website middleware and an example endpoint.
+You can also provide profile hints that will set up your project with additional files and dependencies. To see which profile hints are available, run:
 
-Next, change directory into the new project:
+```shell
+lein new duct :show
+```
+
+Let's say we decide to use the `+site` and `+example` hints. We first remove the bare-bones project:
+
+```shell
+rm -rf hello
+```
+
+Then re-run the project command with the profile hints we want:
+
+```shell
+lein new duct hello +site +example
+```
+
+Once you've created a project you're happy with, change directory into it:
 
 ```bash
 cd hello
@@ -19,10 +35,10 @@ cd hello
 Once inside the project, you can optionally run:
 
 ```bash
-lein setup
+lein duct setup
 ```
 
-This will generate files for local configuration. These files allow you to customize your development environment without using files in version control.
+This will generate files for local configuration. These files allow you to customize your local development environment, without affecting the project in version control.
 
 ### Starting the server
 
@@ -44,7 +60,8 @@ Then you can start the web server with:
 
 ```clojure
 dev=> (go)
-:started
+:duct.server.http.jetty/starting-server {:port 3000}
+:initiated
 ```
 
 By default, the server will run on <http://localhost:3000>.
@@ -59,10 +76,10 @@ dev=> (reset)
 
 This will restart all the services associated with your application, and reload all changed source files.
 
-Once you've finished development, you can stop the server:
+Once you've finished development, you can halt the system:
 
 ```clojure
-dev=> (stop)
+dev=> (halt)
 :stopped
 ```
 
