@@ -1,3 +1,5 @@
+## Files
+
 Duct structures applications around an immutable configuration. By default this is split across three edn files:
 
 * `dev/resources/local.edn`
@@ -49,3 +51,94 @@ If you create a Duct project with no profile hints, `config.edn` will look like:
 This configuration has a `:duct.core/project-ns` option that sets the top-level namespace of the project. This is useful for telling modules where to put resources by default.
 
 The `:duct.core/environment` key is set to `:production`, but in development this is overridden by the value in `dev.edn`.
+
+The logging and web modules transform the configuration, adding in keys for logging and for serving a web application. Modules are used heavily in Duct to provide behavior that can be queried and customized.
+
+Finally, the `:duct.router/cascading` key provides a simple router, compatible with [Compojure](https://github.com/weavejester/compojure).
+
+## Completed Configuration
+
+Before Duct initiates the configuration, it must first be prepped. Prepping involves three steps:
+
+1. Read the configuration
+2. Merge in any included resources
+3. Apply the modules
+
+Once the configuration has been prepped, the result will be much larger. We can access the completed configuration through the REPL:
+
+```clojure
+user=> (dev)
+:loaded
+dev=> (prep)
+:prepped
+dev=> (pprint config)
+```
+
+For the basic configuration we've described so far, this is the completed configuration map:
+
+```edn
+{:duct.core/project-ns  <project>
+ :duct.core/environment :development
+ :duct.core/include     ["foo/config" "dev"]
+
+ :duct.module/logging {}
+ :duct.module/web     {}
+
+ :duct.router/cascading
+ []
+
+ :duct.logger/timbre
+ {:level     :debug
+  :appenders {:duct.logger.timbre/spit  #ig/ref :duct.logger.timbre/spit
+              :duct.logger.timbre/brief #ig/ref :duct.logger.timbre/brief}}
+
+ :duct.logger.timbre/brief {:min-level :report}
+ :duct.logger.timbre/spit  {:fname "logs/dev.log"}
+
+ :duct.server.http/jetty
+ {:port 3000
+  :handler #ig/ref :duct.core/handler
+  :logger  #ig/ref :duct/logger}
+
+ :duct.core/handler
+ {:router     #ig/ref :duct/router
+  :middleware [#ig/ref :duct.middleware.web/not-found
+               #ig/ref :duct.middleware.web/defaults
+               #ig/ref :duct.middleware.web/log-requests
+               #ig/ref :duct.middleware.web/log-errors
+               #ig/ref :duct.middleware.web/stacktrace]}
+
+ :duct.handler.static/bad-request
+ {:headers {"Content-Type" "text/plain; charset=UTF-8"}
+  :body    "Bad Request"}
+
+ :duct.handler.static/not-found
+ {:headers {"Content-Type" "text/plain; charset=UTF-8"}
+  :body    "Not Found"}
+
+ :duct.handler.static/method-not-allowed
+ {:headers {"Content-Type" "text/plain; charset=UTF-8"}
+  :body    "Method Not Allowed"}
+
+ :duct.handler.static/internal-server-error
+ {:headers {"Content-Type" "text/plain; charset=UTF-8"}
+  :body    "Internal Server Error"}
+
+ :duct.middleware.web/not-found
+ {:error-handler #ig/ref :duct.handler.static/not-found}
+
+ :duct.middleware.web/defaults
+ {:params    {:urlencoded true, :keywordize true}
+  :responses {:not-modified-responses true
+              :absolute-redirects     true
+              :content-types          true
+              :default-charset        "utf-8"}}
+
+ :duct.middleware.web/log-requests {:logger #ig/ref :duct/logger}
+ :duct.middleware.web/log-errors   {:logger #ig/ref :duct/logger}
+
+ :duct.middleware.web/stacktrace {}
+
+ :duct.middleware.web/hide-errors
+ {:error-handler #ig/ref :duct.handler.static/internal-server-error}}
+```
