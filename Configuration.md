@@ -96,7 +96,7 @@ For the basic configuration we've described so far, this is the completed config
  :duct.logger.timbre/spit  {:fname "logs/dev.log"}
 
  :duct.server.http/jetty
- {:port 3000
+ {:port    3000
   :handler #ig/ref :duct.core/handler
   :logger  #ig/ref :duct/logger}
 
