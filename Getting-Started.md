@@ -64,7 +64,7 @@ dev=> (go)
 :initiated
 ```
 
-By default, the server will run on <http://localhost:3000>.
+By default, the server will run on <http://localhost:3000>, and the example handler will be at <http://localhost:3000/example>.
 
 Every time you make changes to your source code, you can refresh your app with:
 
