@@ -143,6 +143,17 @@ For the basic configuration we've described so far, this is the completed config
  {:error-handler #ig/ref :duct.handler.static/internal-server-error}}
 ```
 
+### Environment Variables
+Environment variables can be incorporated into the configuration via the `#duct/env` reader literal.  For example:
+```
+...
+:duct.server.http/jetty
+ {:port    #duct/env "SERVER_PORT"
+  :handler #ig/ref :duct.core/handler
+  :logger  #ig/ref :duct/logger}
+...
+```
+
 ### Top level components
 
 Aka components that aren't a dependency for other components.
@@ -172,4 +183,3 @@ Or the derivation can be defined in `resources/duct_hierarchy.edn` like:
 ```edn
 {:myapp/scheduler [:duct/deamon]}
 ```
-
