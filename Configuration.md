@@ -158,7 +158,7 @@ Environment variables can be incorporated into the configuration via the `#duct/
 
 Aka components that aren't a dependency for other components.
 
-A top level component like a scheduler (a component for periodic tasks) has to derive from `:duct/server` or `:duct/deamon`. The reason is that when running Duct from `-main`, only keys that are derived from `:duct/daemon` are executed. Imagine that in `myapp/scheduler.clj` is defined the component:
+A top level component like a scheduler (a component for periodic tasks) has to derive from `:duct/server` or `:duct/daemon`. The reason is that when running Duct from `-main`, only keys that are derived from `:duct/daemon` are executed. Imagine that in `myapp/scheduler.clj` is defined the component:
 
 ```clojure
 (ns myapp.scheduler
@@ -171,15 +171,15 @@ A top level component like a scheduler (a component for periodic tasks) has to d
   )
 ```
 
-Now the scheduler has to be derived from `:duct/deamon`, thus add following line into `myapp/scheduler.clj`:
+Now the scheduler has to be derived from `:duct/daemon`, thus add following line into `myapp/scheduler.clj`:
 
 ```clojure
-(derive :myapp/scheduler :duct/deamon)
+(derive :myapp/scheduler :duct/daemon)
 ```
 Don't forget to require `myapp/scheduler.clj` somewhere, e.g. in `main.clj`.
 
 Or the derivation can be defined in `resources/duct_hierarchy.edn` like:
 
 ```edn
-{:myapp/scheduler [:duct/deamon]}
+{:myapp/scheduler [:duct/daemon]}
 ```
