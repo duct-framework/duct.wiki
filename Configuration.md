@@ -148,11 +148,17 @@ Environment variables can be incorporated into the configuration via the `#duct/
 ```
 ...
 :duct.server.http/jetty
- {:port    #duct/env "SERVER_PORT"
+ {:host    #duct/env "SERVER_HOST"
+  :port    #duct/env [ "SERVER_PORT" Int ]
+  :ssl?    #duct/env [ "SERVER_SSL" Bool :or false ]
   :handler #ig/ref :duct.core/handler
   :logger  #ig/ref :duct/logger}
 ...
 ```
+
+Note on the example above how Duct can coerce the environment variable to a number or boolean, plus you can specify a default value to be used if the environment variable is not defined.
+
+In the case of boolean coercion, true values are "true", "t", "yes", "y". False values are "false", "f", "no", "n", the empty string and nil.
 
 ### Top level components
 
