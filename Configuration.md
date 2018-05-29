@@ -158,7 +158,7 @@ Environment variables can be incorporated into the configuration via the `#duct/
 
 Note on the example above how Duct can coerce the environment variable to a number or boolean, plus you can specify a default value to be used if the environment variable is not defined.
 
-In the case of boolean coercion, true values are "true", "t", "yes", "y". False values are "false", "f", "no", "n", the empty string and nil.
+In the case of boolean coercion, true values are ``true``, ``t``, ``yes``, ``y``. False values are ``false``, ``f``, ``no``, ``n``, the empty string and nil.
 
 ### Top level components
 
