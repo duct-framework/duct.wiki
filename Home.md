@@ -4,3 +4,4 @@ Duct is a framework for creating server-side applications in Clojure.
 * [[Configuration]]
 * [[Boundaries]]
 * [[Compatible Libraries]]
+* [[Modules]]
