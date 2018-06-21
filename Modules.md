@@ -27,10 +27,10 @@ Here is a listing of the Duct framework (integrant based) supported modules:
 * [server.http.jetty](https://github.com/duct-framework/server.http.jetty) - Integrant methods for running a Jetty web server
 * [server.http.http-kit](https://github.com/duct-framework/server.http.http-kit) - Integrant methods for running a HTTP-Kit web server
 * [server.http.aleph](https://github.com/duct-framework/server.http.aleph) - Integrant methods for running an Aleph web server
+* [duct-immutant](https://github.com/agrison/duct-immutant) - Integrant methods for running an Immutant web server
 
 ## Frontend
 * [compiler.sass](https://github.com/duct-framework/compiler.sass) - Compile Sass into CSS
 * [compiler.cljs](https://github.com/duct-framework/compiler.cljs) - Integrant methods for compiling ClojureScript
 * [module.cljs](https://github.com/duct-framework/module.cljs) - Develop and compile ClojureScript
 * [server.figwheel](https://github.com/duct-framework/server.figwheel) - Integrant methods for running Figwheel
-
