@@ -15,6 +15,7 @@ Here is a listing of the Duct framework (integrant based) supported modules:
 * [handler.sql](https://github.com/duct-framework/handler.sql) - Duct library for building simple database-driven handlers
 * [database.redis.carmine](https://github.com/duct-framework/database.redis.carmine) - Integrant methods for connecting to Redis via Carmine
 * [duct-mongodb](https://github.com/agrison/duct-mongodb) - Integrant methods for connecting to MongoDB via Monger
+* [duct-elasticsearch](https://github.com/agrison/duct-elasticsearch) - Integrant methods for connecting to ElasticSearch via Spandex
 * [migrator.ragtime](https://github.com/duct-framework/migrator.ragtime) - Running database migrations using Ragtime
 
 ## Routing
