@@ -1,4 +1,4 @@
-Boundaries are protocols that provide an interface an external service. You can think of boundaries as border control for your application. Any data coming from or going to an external service should pass through a boundary. The methods in the protocol represent legitimate channels through which an external service can be accessed.
+Boundaries are protocols that provide an interface to an external service. You can think of boundaries as border control for your application. Any data coming from or going to an external service should pass through a boundary. The methods in the protocol represent legitimate channels through which an external service can be accessed.
 
 Boundaries should be loosely coupled to the service they wrap. For example, here is an example of a **bad** boundary:
 
