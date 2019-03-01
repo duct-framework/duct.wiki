@@ -17,6 +17,7 @@ Here is a listing of the Duct framework (integrant based) supported modules:
 * [duct-mongodb](https://github.com/agrison/duct-mongodb) - Integrant methods for connecting to MongoDB via Monger
 * [duct-elasticsearch](https://github.com/agrison/duct-elasticsearch) - Integrant methods for connecting to ElasticSearch via Spandex
 * [migrator.ragtime](https://github.com/duct-framework/migrator.ragtime) - Running database migrations using Ragtime
+* [magnetcoop/stork](https://github.com/magnetcoop/stork) - A Clojure/Datomic migrations library heavily inspired by rkneufeld/conformity
 
 ## Routing
 * [module.ataraxy](https://github.com/duct-framework/module.ataraxy) - Module and router for the Ataraxy routing library
