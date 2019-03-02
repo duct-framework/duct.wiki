@@ -36,3 +36,22 @@ Here is a listing of the Duct framework (integrant based) supported modules:
 * [compiler.cljs](https://github.com/duct-framework/compiler.cljs) - Integrant methods for compiling ClojureScript
 * [module.cljs](https://github.com/duct-framework/module.cljs) - Develop and compile ClojureScript
 * [server.figwheel](https://github.com/duct-framework/server.figwheel) - Integrant methods for running Figwheel
+
+## Messaging protocols
+
+* [pubsub](https://github.com/magnetcoop/pubsub) - MQTT and AMQP Publish Subscribe library
+
+## AWS 
+
+* [object-storage.s3](https://github.com/magnetcoop/object-storage.s3) - Integrant keys for managing AWS S3 objects
+* [secret-storage.aws-ssm-ps](https://github.com/magnetcoop/secret-storage.aws-ssm-ps) - Integrant keys for managing user's secret keys stored in AWS System Manager Parameter Store
+
+## OpenID 
+
+* [buddy-auth.jwt-oidc](https://github.com/magnetcoop/buddy-auth.jwt-oidc) - Integrant keys and associated code implementing a :duct.middleware.buddy/authentication compatible JWT token validation function for OpenID Connect ID Tokens
+
+## Quartz 
+
+* [scheduling.twarc](https://github.com/magnetcoop/scheduling.twarc) - Integrant keys for using Twarc scheduling library, with persistent JobStore backed by a Postgresql database
+
+
