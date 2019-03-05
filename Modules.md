@@ -22,6 +22,11 @@ Here is a listing of the Duct framework (integrant based) supported modules:
 ## Routing
 * [module.ataraxy](https://github.com/duct-framework/module.ataraxy) - Module and router for the Ataraxy routing library
 
+## Handlers
+* [handler.sql](https://github.com/duct-framework/handler.sql) - Duct library for building simple database-driven handlers
+* [handler.honeysql](https://github.com/hden/handler.honeysql) - A simple database-driven handlers with HoneySQL
+* [handler.honeysql-postgres](https://github.com/hden/handler.honeysql/tree/postgres) - A simple database-driven handlers with HoneySQL (with PostgreSQL extensions)
+
 ## Middlewares
 * [middleware.buddy](https://github.com/duct-framework/middleware.buddy) - Integrant keys for Buddy middleware
 
@@ -53,5 +58,4 @@ Here is a listing of the Duct framework (integrant based) supported modules:
 ## Quartz 
 
 * [scheduling.twarc](https://github.com/magnetcoop/scheduling.twarc) - Integrant keys for using Twarc scheduling library, with persistent JobStore backed by a Postgresql database
-
 
