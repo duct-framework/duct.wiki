@@ -59,3 +59,6 @@ Here is a listing of the Duct framework (integrant based) supported modules:
 
 * [scheduling.twarc](https://github.com/magnetcoop/scheduling.twarc) - Integrant keys for using Twarc scheduling library, with persistent JobStore backed by a Postgresql database
 
+## GraphQL
+
+* [duct-lacinia](https://github.com/kakao/duct-lacinia) - Integrant keys for using Lacinia graphQL library, with graphiQL IDE
