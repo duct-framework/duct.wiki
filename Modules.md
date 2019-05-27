@@ -62,3 +62,7 @@ Here is a listing of the Duct framework (integrant based) supported modules:
 ## GraphQL
 
 * [duct-lacinia](https://github.com/kakao/duct-lacinia) - Integrant keys for using Lacinia graphQL library, with graphiQL IDE
+
+## Dashboard - Grafana
+
+* [dashboard-manager.grafana](https://github.com/magnetcoop/dashboard-manager.grafana) - A Duct library for managing dashboards and associated users and organizations in Grafana
