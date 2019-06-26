@@ -76,6 +76,15 @@ dev=> (reset)
 
 This will restart all the services associated with your application, and reload all changed source files.
 
+Alternatively you can have your services restart automatically on source file changes.
+
+```clojure
+dev=> (auto-reset)
+;; Change a Clojure or edn file
+:reloading (...)
+:resumed
+```
+
 Once you've finished development, you can halt the system:
 
 ```clojure
