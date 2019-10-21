@@ -189,3 +189,25 @@ Or the derivation can be defined in `resources/duct_hierarchy.edn` like:
 ```edn
 {:myapp/scheduler [:duct/daemon]}
 ```
+
+### Composite Keys
+
+Vectors denote composite keys in Integrant, and are often used to give a unique identifier to keys we want to use multiple times.
+
+```clojure
+[:duct.migrator.ragtime/sql :foo.migration/example]
+{:up ["CREATE TABLE example (id int)"]
+ :down ["DROP TABLE example"]}
+```
+
+In this case, the base key is `:duct.migrator.ragtime/sql`, which denotes a SQL migration. Because it’s likely we’ll want multiple migrations eventually, we make the key unique by adding `:foo.migration/example` as an identifier. For more about composite keys, see [Integrant](https://github.com/weavejester/integrant#composite-keys).
+
+### Constants
+
+In order to create a key with a constant value you'll need to derive that key from `:duct/const`.
+
+```clojure
+[:duct/const :foo.aws/access-key] #duct/env ["AWS_ACCESS_KEY_ID" Str]
+```
+
+This example creates a composite key which Integrant treats as being derived from both `:foo.aws/access-key` and `:duct.const`. The value is that of the environment variable `AWS_ACCESS_KEY_ID` coerced to a String.
