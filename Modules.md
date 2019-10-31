@@ -70,3 +70,7 @@ Here is a listing of the Duct framework (integrant based) supported modules:
 ## Webflow - CMS API
 
 * [cms.webflow](https://github.com/magnetcoop/cms.webflow) - A Duct library for managing Webflow CMS
+
+## Payments. Stripe API
+
+* [Payments.stripe](https://github.com/magnetcoop/payments.stripe) - A Duct library for interacting with Stripe API
