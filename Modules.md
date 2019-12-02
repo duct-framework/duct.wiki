@@ -3,10 +3,12 @@ Here is a listing of the Duct framework (integrant based) supported modules:
 ## Core
 * [core](https://github.com/duct-framework/core) - Core for Duct
 * [module.web](https://github.com/duct-framework/module.web) - Module for running web applications
+* [duct.module.pedestal](https://github.com/lagenorhynque/duct.module.pedestal) - Module for Pedestal, a library for building APIs/services (an alternative to module.web)
 
 ## Logging
 * [logger.timbre](https://github.com/duct-framework/logger.timbre) - Integrant methods for the Timbre logging library
 * [module.logging](https://github.com/duct-framework/module.logging) - Logging module using the logger.timbre library
+* [duct.module.cambium](https://github.com/lagenorhynque/duct.module.cambium) - Module for Cambium, a library for structured (JSON) logging (an alternative to module.logging)
 
 ## Databases
 * [database.sql](https://github.com/duct-framework/database.sql) - Integrant methods for connecting to a SQL database
