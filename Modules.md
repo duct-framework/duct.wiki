@@ -76,3 +76,7 @@ Here is a listing of the Duct framework (integrant based) supported modules:
 ## Payments - Stripe API
 
 * [Payments.stripe](https://github.com/magnetcoop/payments.stripe) - A Duct library for interacting with Stripe API
+
+## Object storage - FTP
+
+* [object-storage.ftp](https://github.com/magnetcoop/object-storage.ftp) - A Duct library for managing objects in an FTP server
