@@ -44,39 +44,34 @@ Here is a listing of the Duct framework (integrant based) supported modules:
 * [module.cljs](https://github.com/duct-framework/module.cljs) - Develop and compile ClojureScript
 * [server.figwheel](https://github.com/duct-framework/server.figwheel) - Integrant methods for running Figwheel
 
-## Messaging protocols
-
-* [pubsub](https://github.com/magnetcoop/pubsub) - MQTT and AMQP Publish Subscribe library
-
-## AWS 
-
-* [object-storage.s3](https://github.com/magnetcoop/object-storage.s3) - Integrant keys for managing AWS S3 objects
-* [secret-storage.aws-ssm-ps](https://github.com/magnetcoop/secret-storage.aws-ssm-ps) - Integrant keys for managing user's secret keys stored in AWS System Manager Parameter Store
-
-## OpenID 
-
-* [buddy-auth.jwt-oidc](https://github.com/magnetcoop/buddy-auth.jwt-oidc) - Integrant keys and associated code implementing a :duct.middleware.buddy/authentication compatible JWT token validation function for OpenID Connect ID Tokens
-
-## Quartz 
-
-* [scheduling.twarc](https://github.com/magnetcoop/scheduling.twarc) - Integrant keys for using Twarc scheduling library, with persistent JobStore backed by a Postgresql database
-
 ## GraphQL
 
 * [duct-lacinia](https://github.com/kakao/duct-lacinia) - Integrant keys for using Lacinia graphQL library, with graphiQL IDE
 
-## Dashboard - Grafana API
+## OpenID Authentication
 
+* [buddy-auth.jwt-oidc](https://github.com/magnetcoop/buddy-auth.jwt-oidc) - Integrant keys and associated code implementing a :duct.middleware.buddy/authentication compatible JWT token validation function for OpenID Connect ID Tokens
+
+## Object storage
+
+* [object-storage.core](https://github.com/magnetcoop/object-storage.core) - Library that provides an object-storage protocol that can be implemented by other libraries.
+* [object-storage.ftp](https://github.com/magnetcoop/object-storage.ftp) - Integrant keys for managing objects in an FTP server
+* [object-storage.s3](https://github.com/magnetcoop/object-storage.s3) - Integrant keys for managing AWS S3 objects
+
+## Secret storage
+
+* [secret-storage.aws-ssm-ps](https://github.com/magnetcoop/secret-storage.aws-ssm-ps) - Integrant keys for managing user's secret keys stored in AWS System Manager Parameter Store
+
+## Integration with third party systems
+
+* [cms.webflow](https://github.com/magnetcoop/cms.webflow) A Duct library for managing Webflow CMS
+* [payments.stripe](https://github.com/magnetcoop/payments.stripe) - A Duct library for interacting with Stripe
 * [dashboard-manager.grafana](https://github.com/magnetcoop/dashboard-manager.grafana) - A Duct library for managing dashboards and associated users and organizations in Grafana
 
-## CMS - Webflow API
+## Messaging protocols
 
-* [cms.webflow](https://github.com/magnetcoop/cms.webflow) - A Duct library for managing Webflow CMS
+* [pubsub](https://github.com/magnetcoop/pubsub) - MQTT and AMQP Publish Subscribe library
 
-## Payments - Stripe API
+## Scheduling 
 
-* [Payments.stripe](https://github.com/magnetcoop/payments.stripe) - A Duct library for interacting with Stripe API
-
-## Object storage - FTP
-
-* [object-storage.ftp](https://github.com/magnetcoop/object-storage.ftp) - A Duct library for managing objects in an FTP server
+* [scheduling.twarc](https://github.com/magnetcoop/scheduling.twarc) - Integrant keys for using Twarc scheduling library, with persistent JobStore backed by a Postgresql database
