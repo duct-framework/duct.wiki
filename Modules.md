@@ -78,4 +78,4 @@ Here is a listing of the Duct framework (integrant based) supported modules:
 
 ## Notifications
 
-* [notifications.firebase] (https://github.com/magnetcoop/notifications.firebase) - Integrant keys for managing notifications in Firebase Cloud Messaging.
+* [notifications.firebase](https://github.com/magnetcoop/notifications.firebase) - Integrant keys for managing notifications in Firebase Cloud Messaging.
