@@ -75,3 +75,7 @@ Here is a listing of the Duct framework (integrant based) supported modules:
 ## Scheduling 
 
 * [scheduling.twarc](https://github.com/magnetcoop/scheduling.twarc) - Integrant keys for using Twarc scheduling library, with persistent JobStore backed by a Postgresql database
+
+## Notifications
+
+* [notifications.firebase] (https://github.com/magnetcoop/notifications.firebase) - Integrant keys for managing notifications in Firebase Cloud Messaging.
