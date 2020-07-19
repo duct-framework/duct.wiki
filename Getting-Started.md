@@ -97,3 +97,5 @@ Or just exit the REPL directly:
 ```clojure
 dev=> (exit)
 ```
+
+Read the [Duct guide](https://github.com/duct-framework/docs/blob/master/GUIDE.rst) for a more complete guide
