@@ -132,3 +132,114 @@ In order to create a key with a constant value you'll need to derive that key fr
 ```
 
 This example creates a composite key which Integrant treats as being derived from both `:foo.aws/access-key` and `:duct.const`. The value is that of the environment variable `AWS_ACCESS_KEY_ID` coerced to a String.
+
+
+## Duct Base, Profiles, and Modules
+We use Duct modules to modify our configuration on startup. Duct's config.edn is split into
+three parts.
+
+* Duct base config
+* Duct profiles
+* Duct modules
+
+#### Duct Base config
+
+The base config is a map of data inside of the `:duct.profile/base`
+key. This is the basis of your configuration, which can be manipulated by
+modules and profiles. After all profiles have been merged, and module functions
+applied, the resulting map in `:duct.profile/base` will be returned.
+
+#### **`config.edn`**
+```clojure
+{:duct.profile/base
+ {:duct.core/project-ns your.application
+ ;; Base configuration
+ ,,,}
+
+;; Everything below are modules / profiles
+}
+```
+
+#### Duct Profile
+
+A Duct profile is a map that gets merged into the base config, depending on the
+profile provided at startup. This allows us to have different behavior depending
+on the environment. For example we'd want to access the local PostgreSQL
+database with default credentials during development. But in production we'd
+want to access a database with a secret on a remote server.
+
+#### **`config.edn`**
+```clojure
+
+{:duct.profile/base
+ {:duct.core/project-ns your.application
+ ;; Base configuration
+ ,,,}
+
+ :duct.profile/dev   #duct/include "dev.edn"
+ :duct.profile/prod  #duct/include "prod.edn"
+
+;; Everything below are modules
+}
+```
+
+Then in your `dev.edn` you can specify a custom connection uri, which will be
+merged into your base configuration at startup.
+
+
+#### **`dev.edn`**
+```clojure
+{:duct.database/sql
+ {:connection-uri "jdbc:postgresql://localhost:5432/postgres?user=postgres&password=postgres"}}
+```
+
+Resulting in the final config (in dev environment):
+
+```clojure
+{:duct.core/project-ns your.application
+ :duct.database/sql
+ {:connection-uri "jdbc:postgresql://localhost:5432/postgres?user=postgres&password=postgres"}}
+```
+
+#### Duct Module
+
+Duct modules are like profiles, in the sense that they change the base
+configuration. The difference is that modules are functions which take a base
+config and return a base config. Whereas profiles simply merge maps depending
+on the environment. Modules are useful if you need to generate data instead of
+simply merging it. We could for example use a module to generate routes.
+
+Here's a simple example where we have a duct module named `:my/module`, which
+injects a new key in our base config.
+
+#### **`config.edn`**
+```clojure
+{:duct.profile/base
+ {:duct.core/project-ns your.application
+ ;; Base configuration
+ ,,,}
+
+ ;; Module keys
+
+ :my/module {:handler/name :my/handler}}
+```
+
+The implementation of our module. Notice how this defmethod returns a anonymous
+function which takes a `config`, modifies it, and returns it. This `config` is
+the map inside of `:duct.profile/base`. We can modify it in any way that we
+want. The `opts` is the map that we provided to our module. That being
+`{:handler/name :my/handler}`, defined in `config.edn`. In this implementation
+we simply add a new key to our base config.
+
+```clojure
+(defmethod ig/init-key :my/module [_ opts]
+  (fn [config]
+    (assoc config (:handler/name opts) {:generated? true})))
+```
+
+After initialization, the following config will be outputted:
+
+```clojure
+{:duct.core/project-ns your.application
+ :my/handler {:generated? true}}
+```
