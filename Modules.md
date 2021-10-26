@@ -67,6 +67,7 @@ Here is a listing of the Duct framework (integrant based) supported modules:
 * [cms.webflow](https://github.com/magnetcoop/cms.webflow) A Duct library for managing Webflow CMS
 * [payments.stripe](https://github.com/magnetcoop/payments.stripe) - A Duct library for interacting with Stripe
 * [dashboard-manager.grafana](https://github.com/magnetcoop/dashboard-manager.grafana) - A Duct library for managing dashboards and associated users and organizations in Grafana
+* [magnet.esignatures/docusign](https://github.com/magnetcoop/esignatures.docusign) - A Duct library for interacting with the Docusign eSignature API 
 
 ## Messaging protocols
 
